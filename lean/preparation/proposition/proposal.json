@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(u,k)$ be the binary carryless product of the nonnegative integers $u$ and $k$ (OEIS A048720). It is obtained by reading their binary digits as coefficients of polynomials over $\\mathbb{F}_2$, multiplying the polynomials, and reading the resulting coefficients as the binary digits of a nonnegative integer.",
+      "id": "operation",
+      "lean_fragment": "def a115809Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All inputs are nonnegative integers, including zero. The same $k$ appears in both equalities. The products $17k$ and $9k$ are ordinary integer products.",
+      "id": "domain-and-products",
+      "lean_fragment": "∀ k : ℕ, 17 * k = a115809Carryless 49 k → 9 * k = a115809Carryless 25 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every term of OEIS A115809 also a term of OEIS A115801? Equivalently, does the implication\n$$\n17k=C(49,k)\\ \\Longrightarrow\\ 9k=C(25,k)\n$$\nhold for every nonnegative integer $k$?",
+      "id": "containment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 17 * k = a115809Carryless 49 k → 9 * k = a115809Carryless 25 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ab5622affa4e45587467ef9d930d3c80ed10de7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines the binary carryless operation on natural numbers and expresses the complete forward inclusion as one universally quantified implication. The existing Trureturing theorem addresses that implication with the same two multiplier pairs.",
+      "credit": "Antti Karttunen is credited for the A115809 question (2006). OEIS A048720 supplies the carryless multiplication convention. Trureturing is credited for the later complete proof, at the fixed CarrylessSeventeenNineContainment.result declaration.",
+      "motivation": "The OEIS A115809 cross-reference asks whether every member of the sequence also belongs to A115801. Both sets compare an ordinary product with a binary polynomial product, so the question concerns all binary lengths.",
+      "statement": "Let $C(u,k)$ be the binary carryless product of the nonnegative integers $u$ and $k$ (OEIS A048720). It is obtained by reading their binary digits as coefficients of polynomials over $\\mathbb{F}_2$, multiplying the polynomials, and reading the resulting coefficients as the binary digits of a nonnegative integer.\n\nIs every term of OEIS A115809 also a term of OEIS A115801? Equivalently, does the implication\n$$\n17k=C(49,k)\\ \\Longrightarrow\\ 9k=C(25,k)\n$$\nhold for every nonnegative integer $k$?",
+      "title": "Binary carryless containment of OEIS A115809 in A115801"
+    },
+    "zh": {
+      "contribution": "冻结目标在自然数上定义二进制无进位乘法，并用一个全称蕴含表达完整的正向包含关系。Trureturing 已有定理恰好对应这两组乘数及同一输入。",
+      "credit": "Antti Karttunen 于 2006 年提出 A115809 中的问题。OEIS A048720 提供无进位乘法约定。后续完整证明归功于 Trureturing，其固定声明为 CarrylessSeventeenNineContainment.result。",
+      "motivation": "OEIS A115809 的交叉引用栏询问该数列的每一项是否也属于 A115801。两数列都由普通乘积和二进制多项式乘积之间的等式定义，因此所问包含关系覆盖所有二进制长度的自然数。",
+      "statement": "设 $C(u,k)$ 是非负整数 $u$ 和 $k$ 的二进制无进位乘积（OEIS A048720）。将二者的二进制数位视为 $\\mathbb{F}_2$ 上的多项式系数，相乘后再将所得系数读作一个非负整数的二进制数位。\n\nOEIS A115809 的每一项是否也属于 OEIS A115801？等价地，对每个非负整数 $k$，下列蕴含是否成立？\n$$\n17k=C(49,k)\\ \\Longrightarrow\\ 9k=C(25,k)\n$$",
+      "title": "OEIS A115809 与 A115801 的二进制无进位乘法条件包含关系"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153640-702C-oeis-a115809-binary-carryless-containment",
+  "review_scope": {
+    "boundary_cases": "The source sequence starts with zero and includes 31. The recursion has base value zero, so both ordinary and carryless products at k = 0 are zero and the implication includes this case.",
+    "correspondence": {
+      "conclusion": "At that same k the conclusion is 9 * k = a115809Carryless 25 k. This is exactly membership in the A115801 sequence named as the proposed containing set.",
+      "correspondence": "The actual decoded English and Chinese publication fields and the frozen original statement agree on the operation, domain, premise, conclusion and direction. The Lean target uses natural-number ordinary products and the recursive carryless product.",
+      "definitions": "C(u,k) interprets binary digits as coefficients over the two-element field. The frozen recursion shifts the partial product by doubling at the even branch and takes the bitwise exclusive OR with u at the odd branch, matching addition of binary coefficients modulo two.",
+      "hypotheses": "The only premise at a fixed natural k is 17 * k = a115809Carryless 49 k. The input domain includes zero, and there is no length, positivity or finite-search bound in the source.",
+      "reviewer": "site-review-V6mv2GOay7Iq5S1pIwWOrvgxyBuOwOc8VEXhTpOIWj4",
+      "scope": "The source poses one forward set-inclusion question in CROSSREFS. A115810 is the binary display and A115811 and A115812 describe the adjacent reverse difference and its display. A115801 has a separately registered multiplier-equivalence question with its own source locator.",
+      "source_statement": "The A115809 NAME and COMMENTS give 17*i = 49 X i and specify ordinary versus carryless multiplication, while CROSSREFS asks “Cf. Subset of A115801 ?” and the A115801 link title states 9*k = A048720(25,k)."
+    },
+    "dependencies": "The target imports Mathlib and defines its own operation with Nat.evenOddRec and natural-number XOR. The archived fixed Trureturing result refers to binary coefficient convolution. The pinned operation bridge carryless_eq and binaryProduct are identified in the handoff for the solution citation, with elaboration delegated to CI.",
+    "domains": "All variables u and k in the operation are natural numbers, as required by binary digit encoding of nonnegative integers. The target fixes the first argument to 49 or 25 and universally quantifies the second over ℕ.",
+    "nonvacuity": "The given A115809 sequence contains zero and positive entries, starting with 31 after zero. Thus the condition being tested defines a populated set and the implication has meaningful possible instances.",
+    "preparer": "site-publication-4ab5622affa4e45587467ef9d930d3c80ed10de7",
+    "reviewer": "site-review-V6mv2GOay7Iq5S1pIwWOrvgxyBuOwOc8VEXhTpOIWj4",
+    "source_sha256": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49",
+    "target_digest": "114fde1944a4af24f028b3db451626ba1444588e2f073ef04159f29733bf2fae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A115809, CROSSREFS, “Cf. Subset of A115801 ?” NAME and COMMENTS specify the antecedent and the operation. The A115801 NAME specifies the consequent.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen posed the question in OEIS A115809 in 2006. OEIS A048720 records the binary carryless product. Trureturing proved the full implication in CarrylessSeventeenNineContainment.result.",
+    "revision": "4ab5622affa4e45587467ef9d930d3c80ed10de7",
+    "sha256": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49"
+  },
+  "source_digest": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49",
+  "sources": {
+    "README.md": {
+      "sha256": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Multiply the binary polynomials encoded by the two natural numbers over the field with two elements. -/\ndef a115809Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 17 * k = a115809Carryless 49 k → 9 * k = a115809Carryless 25 k\n",
+    "state": "preparing",
+    "target_digest": "114fde1944a4af24f028b3db451626ba1444588e2f073ef04159f29733bf2fae"
+  },
+  "target_id": "proposition"
+}

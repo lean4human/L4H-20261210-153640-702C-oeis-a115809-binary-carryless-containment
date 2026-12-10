@@ -24,6 +24,30 @@
           "value": "本题比较由通常乘法和无进位乘法定义的两个集合，询问对任意二进制长度的输入，一个乘数条件是否蕴含另一个。"
         }
       },
+      "review": {
+        "boundary_cases": "The source sequence starts with zero and includes 31. The recursion has base value zero, so both ordinary and carryless products at k = 0 are zero and the implication includes this case.",
+        "correspondence": {
+          "conclusion": "At that same k the conclusion is 9 * k = a115809Carryless 25 k. This is exactly membership in the A115801 sequence named as the proposed containing set.",
+          "correspondence": "The actual decoded English and Chinese publication fields and the frozen original statement agree on the operation, domain, premise, conclusion and direction. The Lean target uses natural-number ordinary products and the recursive carryless product.",
+          "definitions": "C(u,k) interprets binary digits as coefficients over the two-element field. The frozen recursion shifts the partial product by doubling at the even branch and takes the bitwise exclusive OR with u at the odd branch, matching addition of binary coefficients modulo two.",
+          "hypotheses": "The only premise at a fixed natural k is 17 * k = a115809Carryless 49 k. The input domain includes zero, and there is no length, positivity or finite-search bound in the source.",
+          "reviewer": "site-review-V6mv2GOay7Iq5S1pIwWOrvgxyBuOwOc8VEXhTpOIWj4",
+          "scope": "The source poses one forward set-inclusion question in CROSSREFS. A115810 is the binary display and A115811 and A115812 describe the adjacent reverse difference and its display. A115801 has a separately registered multiplier-equivalence question with its own source locator.",
+          "source_statement": "The A115809 NAME and COMMENTS give 17*i = 49 X i and specify ordinary versus carryless multiplication, while CROSSREFS asks “Cf. Subset of A115801 ?” and the A115801 link title states 9*k = A048720(25,k)."
+        },
+        "dependencies": "The target imports Mathlib and defines its own operation with Nat.evenOddRec and natural-number XOR. The archived fixed Trureturing result refers to binary coefficient convolution. The pinned operation bridge carryless_eq and binaryProduct are identified in the handoff for the solution citation, with elaboration delegated to CI.",
+        "domains": "All variables u and k in the operation are natural numbers, as required by binary digit encoding of nonnegative integers. The target fixes the first argument to 49 or 25 and universally quantifies the second over ℕ.",
+        "evidence": {
+          "audit_sha256": "f79e1daf6c24adbe712e3948406568a987d4265bb100961f1b3561603b0d86a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b84f45a4b3995af5f13b57e485863ed50bf49fce02760d71b388f9e97e51c271"
+        },
+        "nonvacuity": "The given A115809 sequence contains zero and positive entries, starting with 31 after zero. Thus the condition being tested defines a populated set and the implication has meaningful possible instances.",
+        "preparer": "site-publication-4ab5622affa4e45587467ef9d930d3c80ed10de7",
+        "reviewer": "site-review-V6mv2GOay7Iq5S1pIwWOrvgxyBuOwOc8VEXhTpOIWj4",
+        "source_sha256": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49",
+        "target_digest": "114fde1944a4af24f028b3db451626ba1444588e2f073ef04159f29733bf2fae"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "4ab5622affa4e45587467ef9d930d3c80ed10de7",
         "sha256": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "114fde1944a4af24f028b3db451626ba1444588e2f073ef04159f29733bf2fae"
     }
   }

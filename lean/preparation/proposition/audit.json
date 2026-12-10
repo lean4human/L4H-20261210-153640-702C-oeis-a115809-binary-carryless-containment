@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recursion at k = 0 returns zero for any natural u, as multiplication by the zero polynomial requires.",
+      "clause": "operation",
+      "conclusion": "Its output is the natural number encoding the product polynomial coefficients, and the predicate uses it with first arguments 49 and 25.",
+      "definitions": "The base case is zero, the even step doubles the preceding product and the odd step XORs the doubled product with u. Shifting and XOR implement the coefficient operations over the field with two elements.",
+      "dependencies": "Mathlib supplies Nat.evenOddRec and natural-number bitwise exclusive OR. The archived upstream theorem and its cited carryless_eq bridge use the same operation convention.",
+      "hypotheses": "The operation is defined for every pair of nonnegative integers using their finite binary digit expansions, with no further assumptions on either argument.",
+      "nonvacuity": "The operation applies to zero and to the positive input examples in the OEIS list. It defines an ordinary natural-valued function on the entire intended domain.",
+      "quantifiers": "The definition a115809Carryless takes both u and k as natural numbers, the full domain of the source binary encoding.",
+      "scope_and_credit": "The definition follows A115809 COMMENTS on ordinary and carryless multiplication and the linked A048720 binary polynomial product convention. The question is credited to Antti Karttunen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 0 the ordinary products vanish and a115809Carryless returns zero, so the source zero entry is retained by the formal domain.",
+      "clause": "domain-and-products",
+      "conclusion": "The consequent uses ordinary multiplier 9 and carryless multiplier 25 at the same k, exactly the A115801 membership condition.",
+      "definitions": "The symbols 17 * k and 9 * k in Lean are natural-number multiplication. Both carryless expressions use a115809Carryless with an explicit first argument and the identical input k.",
+      "dependencies": "The target only requires Mathlib natural-number arithmetic and the locally defined carryless operation, with the same conventions used in A115809 and the A115801 link title.",
+      "hypotheses": "The sole premise is the A115809 equation with ordinary multiplier 17 and carryless multiplier 49. There is no positive-only restriction or upper bound.",
+      "nonvacuity": "A115809 explicitly lists 0, 31, 62 and other entries, establishing that the antecedent condition has actual instances in its intended domain.",
+      "quantifiers": "The single binder ∀ k : ℕ covers every nonnegative integer, including zero and arbitrarily long binary expansions.",
+      "scope_and_credit": "The frozen assumptions faithfully explicate the original membership condition and nonnegative sequence domain. The dated A115809 author line identifies Antti Karttunen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All natural inputs, including zero, are within the universal implication. The source nonnegative keyword and sequence entry at zero corroborate the domain.",
+      "clause": "containment",
+      "conclusion": "The arrow has the requested direction from the seventeen-times condition to the nine-times condition. Both expressions have exactly the source multiplier pairs.",
+      "definitions": "The NAME at source line 131 identifies the first sequence, COMMENTS at line 200 defines the operation, and the A115801 link title on line 280 gives the second sequence equation.",
+      "dependencies": "The fixed Trureturing result at lines 145–151 states this forward implication for arbitrary natural k using carryless convolution. The handoff cites its bridge to the recursive binary product for the CI proof.",
+      "hypotheses": "The antecedent 17*k = C(49,k) is exactly A115809 membership according to the NAME and COMMENTS. The target directly represents this equality.",
+      "nonvacuity": "The source lists both zero and positive antecedent examples. The statement concerns the whole sequence, including integers beyond the printed finite list.",
+      "quantifiers": "Set inclusion here means for each natural input k, assuming A115809 membership at k forces A115801 membership at that same k.",
+      "scope_and_credit": "The CROSSREFS question is an open-question in the source and the saved prior-solution citation credits Trureturing for the later complete result. A115801 multiplier equivalence is a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b84f45a4b3995af5f13b57e485863ed50bf49fce02760d71b388f9e97e51c271",
+  "repository": "lean4human/L4H-20261210-153640-702C-oeis-a115809-binary-carryless-containment",
+  "reviewer_operation": "site-review-V6mv2GOay7Iq5S1pIwWOrvgxyBuOwOc8VEXhTpOIWj4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A115809 entry was inspected. NAME line 131 gives the first equality, the listed values and nonnegative keyword confirm the domain, COMMENTS line 200 identifies the carryless operation, and CROSSREFS line 280 poses the only explicit mathematical question and supplies the second equality in its link title. The frozen README and Target express every part of that question. A115810 is a representation of the first sequence, A115811 and A115812 are adjacent definitions, and the distinct A115801 multiplier-equivalence candidate belongs to its own original entry. The full forward implication is the result recorded at the fixed Trureturing declaration, with the prior-solution role already saved in the publication response.",
+  "source_digest": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49",
+  "target_id": "proposition"
+}
