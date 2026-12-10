@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153640-702C-oeis-a115809-binary-carryless-containment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C(u,k)$ be the binary carryless product of the nonnegative integers $u$ and $k$ (OEIS A048720). It is obtained by reading their binary digits as coefficients of polynomials over $\\mathbb{F}_2$, multiplying the polynomials, and reading the resulting coefficients as the binary digits of a nonnegative integer.\n\nIs every term of OEIS A115809 also a term of OEIS A115801? Equivalently, does the implication\n$$\n17k=C(49,k)\\ \\Longrightarrow\\ 9k=C(25,k)\n$$\nhold for every nonnegative integer $k$?",
+          "title": "Binary carryless containment of OEIS A115809 in A115801",
+          "value": "The question compares two sets defined using ordinary and carryless multiplication. It asks whether one multiplier condition forces the other for inputs of every binary length."
+        },
+        "zh": {
+          "statement": "设 $C(u,k)$ 是非负整数 $u$ 和 $k$ 的二进制无进位乘积（OEIS A048720）。将二者的二进制数位视为 $\\mathbb{F}_2$ 上的多项式系数，相乘后再将所得系数读作一个非负整数的二进制数位。\n\nOEIS A115809 的每一项是否也属于 OEIS A115801？等价地，对每个非负整数 $k$，下列蕴含是否成立？\n$$\n17k=C(49,k)\\ \\Longrightarrow\\ 9k=C(25,k)\n$$",
+          "title": "OEIS A115809 与 A115801 的二进制无进位乘法条件包含关系",
+          "value": "本题比较由通常乘法和无进位乘法定义的两个集合，询问对任意二进制长度的输入，一个乘数条件是否蕴含另一个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Antti Karttunen"
+        ],
+        "locator": "OEIS A115809, CROSSREFS, “Cf. Subset of A115801 ?” NAME and COMMENTS specify the antecedent and the operation. The A115801 NAME specifies the consequent.",
+        "path": "README.md",
+        "prior_credit": "Antti Karttunen posed the question in OEIS A115809 in 2006. OEIS A048720 records the binary carryless product. Trureturing proved the full implication in CarrylessSeventeenNineContainment.result.",
+        "revision": "4ab5622affa4e45587467ef9d930d3c80ed10de7",
+        "sha256": "e7af6173e3a5d3ad9d0b36c69f5598036433961c79c577bb44a9cd3bdc632b49"
+      },
+      "state": "preparing",
+      "target_digest": "114fde1944a4af24f028b3db451626ba1444588e2f073ef04159f29733bf2fae"
+    }
+  }
 }
